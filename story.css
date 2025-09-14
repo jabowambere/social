@@ -1,0 +1,321 @@
+:root {
+            --background: hsl(0, 0%, 98%);
+            --foreground: hsl(220, 20%, 15%);
+            --card: hsl(0, 0%, 100%);
+            --card-border: hsl(220, 15%, 92%);
+            --primary: hsl(220, 100%, 50%);
+            --primary-foreground: hsl(0, 0%, 98%);
+            --secondary: hsl(220, 8%, 95%);
+            --muted: hsl(220, 12%, 92%);
+            --muted-foreground: hsl(220, 15%, 45%);
+            --border: hsl(220, 15%, 88%);
+            --success: hsl(142, 76%, 36%);
+            --success-foreground: hsl(0, 0%, 98%);
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Georgia', serif;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: hsl(220, 15%, 8%);
+                --foreground: hsl(220, 10%, 95%);
+                --card: hsl(220, 15%, 12%);
+                --card-border: hsl(220, 15%, 20%);
+                --primary: hsl(220, 80%, 65%);
+                --primary-foreground: hsl(220, 15%, 8%);
+                --secondary: hsl(220, 12%, 16%);
+                --muted: hsl(220, 12%, 14%);
+                --muted-foreground: hsl(220, 10%, 65%);
+                --border: hsl(220, 15%, 18%);
+                --success: hsl(142, 76%, 45%);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .write-story-container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            margin-bottom: 32px;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .back-button:hover {
+            background: var(--secondary);
+            color: var(--foreground);
+        }
+
+        .write-story-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .write-story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--foreground);
+        }
+
+        .card-description {
+            color: var(--muted-foreground);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            color: var(--foreground);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px hsl(from var(--primary) h s l / 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--muted-foreground);
+        }
+
+        .title-input {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .content-textarea {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            min-height: 300px;
+            resize: vertical;
+        }
+
+        .form-footer {
+            display: flex;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--success));
+            color: var(--primary-foreground);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--foreground);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--muted);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .form-hint {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        .character-count {
+            background: var(--muted);
+            color: var(--muted-foreground);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tips-section {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 32px;
+        }
+
+        .tips-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--foreground);
+        }
+
+        .tips-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tips-list li {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 16px;
+            }
+            
+            .write-story-card {
+                padding: 32px 24px;
+            }
+            
+            .card-title {
+                font-size: 1.75rem;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            
+            .form-actions {
+                justify-content: stretch;
+            }
+            
+            .btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
